@@ -1,10 +1,20 @@
 from pydantic import BaseModel
+from datetime import datetime
+from typing import Optional
 
-class Base(BaseModel):
+class NoteBase(BaseModel):
     title: str
-    description: str | None = None
-    completed: str
+    description: Optional[str] = None
 
-class TaskBase(Base):
-    pass    
+class NoteCreate(NoteBase):
+    pass
 
+class NoteUpdate(NoteBase):
+    pass
+
+class NoteOut(NoteBase):
+    id: int
+    created_at: datetime
+
+    class Config:
+        orm_mode = True
