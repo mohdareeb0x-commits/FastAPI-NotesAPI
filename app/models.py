@@ -1,7 +1,10 @@
 from sqlalchemy import Column, Integer, String, Boolean
 from app.database import Base
 from datetime import datetime
+# Import necessary modules
 
+
+# Define the Note model
 class Note(Base):
     __tablename__ = "notes"
 
